@@ -1,0 +1,15 @@
+# du lieu va ket qua trung gian, khong dua len kho
+*.csv
+*.parquet
+*.pdf
+*.png
+*.jpg
+parquet/
+kltn_work/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# ngoai le: cac tep cau hinh va tai lieu van theo kho
+!requirements.txt

@@ -1,0 +1,98 @@
+{
+  "_mo_ta": "Phieu chot mo hinh ban 3, theo K5-21.12.26 muc 3. 16_chot_rq2.py doc tep nay.",
+  "_ngay_chot": "2026-12-22",
+  "_ban": 3,
+  "du_lieu": {
+    "tep_dac_trung": "parquet/dac_trung.parquet",
+    "sha256": "993bd345898de9f8f564b19eb41aea27a42e99aea04834c9b7e1a437a0433e45",
+    "so_dac_trung": 25,
+    "bo_cot": [
+      "tp_so_sp_con_gio"
+    ],
+    "ly_do_bo": "trung khit tung dong voi tp_so_sp_them_gio",
+    "chia_tap_theo": "t_end",
+    "huan_luyen": "t_end trong 01/11-31/12/2019, 299.303 gio",
+    "kiem_dinh": "t_end trong 08/01-31/01/2020, 128.656 gio",
+    "kiem_tra": "t_end trong 08/02-22/02/2020, 77.985 gio",
+    "gop_kiem_dinh_vao_huan_luyen": false,
+    "xu_ly_thieu": "fillna(-1)",
+    "kieu_du_lieu": "float32",
+    "pha_the_hoa": "Khi su kien them va xoa trung dung mot giay thi uu tien remove_from_cart. Ap tu 03_lam_sach.py nen moi dac trung suy ra deu dung mot quy tac (K5 muc 2).",
+    "_luu_y_cong_so_thuc": "gia_tri_gio_rong tinh bang sum() tren so thuc chay nhieu luong, nen chenh o muc 1e-15 giua cac lan chay. Khong anh huong vi dac trung nap bang float32."
+  },
+  "lightgbm": {
+    "objective": "binary",
+    "metric": "average_precision",
+    "num_leaves": 31,
+    "learning_rate": 0.05,
+    "min_data_in_leaf": 50,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "scale_pos_weight": 1.0,
+    "seed": 2026,
+    "num_threads": 3,
+    "deterministic": true,
+    "force_col_wise": true,
+    "num_boost_round": 288,
+    "_so_vong": "co dinh 288, chon bang dung som 60 vong tren tap kiem dinh; khi chay tap kiem tra khong dung dung som"
+  },
+  "mo_hinh_moc": {
+    "loai": "LogisticRegression",
+    "C": 0.003,
+    "chuan_hoa": true,
+    "day_C_thu": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0
+    ],
+    "quy_tac_chon_C": "chenh PR-AUC duoi 0.001 thi chon C nho hon",
+    "_ghi_chu": "Quy tac chon C nho nhat trong nhom chenh duoi 0,001 cho C = 0,003 tren ca bo truoc va sau khi sua pha the hoa, trong khi C co PR-AUC cao nhat nhay tu 1,0 sang 3,0. Quy tac lam dung viec cua no la giu C on dinh. Ghi chu o K4 ghi quy tac cho C = 1,0, nhung tinh tren ca day bay gia tri thi ra 0,003 vi C = 0,003 kem C tot nhat 0,000699, van duoi nguong."
+  },
+  "nguong": {
+    "f1_cao_nhat": 0.1826,
+    "cat_10_phan_tram": 0.3098,
+    "cat_20_phan_tram": 0.2436,
+    "chot_tren": "tap kiem dinh"
+  },
+  "chi_so_tap_kiem_tra": {
+    "chinh": "xep hang tren tap kiem tra, lay dung 10% va 20% so gio",
+    "phu": "dung nguong da chot 0,3098 va 0,2436, bao them ty le gio vuot nguong",
+    "ly_do": "RQ3 gia dinh ngan sach nhac co dinh nen cach xep hang la chinh; cach nguong cho thay muc troi giua thang 1 va thang 2",
+    "danh_sach": [
+      "PR-AUC",
+      "ROC-AUC",
+      "Brier",
+      "precision va recall nhom 10%",
+      "precision va recall nhom 20%",
+      "precision, recall, F1 tai nguong 0,1826",
+      "ty le gio vuot nguong 0,3098 va 0,2436",
+      "khoang tin cay bootstrap theo nguoi dung cho PR-AUC tung mo hinh",
+      "khoang tin cay cho chenh lech LightGBM tru hoi quy logistic",
+      "he so chan va do doc hieu chinh"
+    ],
+    "bootstrap": {
+      "so_lan": 1000,
+      "hat_giong": 2026,
+      "theo": "nguoi dung"
+    }
+  },
+  "moi_truong": {
+    "python": "3.10.12",
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.7.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "duckdb": "1.5.6"
+  },
+  "cach_chay": {
+    "mot_lan_duy_nhat": true,
+    "thu_muc_ket_qua": "kiem_tra_<ngay-gio>",
+    "neu_phat_hien_loi": "sua, chay lai, bao ca hai lan chay cung ly do"
+  },
+  "_ghi_chu_sua": "23/12/2026: sua bon cho con giu so cua ban 2 (num_boost_round, _so_vong, nguong o chi_so_tap_kiem_tra). Ban luu truoc khi sua: chot_mo_hinh.json.truoc_sua_23_12"
+}
